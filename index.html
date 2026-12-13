@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Client onboarding for Owners Advocate Network at Key Spot. Choose only the sections you need.">
+  <meta name="theme-color" content="#1F3A5F">
+  <title>Client onboarding · OAN at Key Spot</title>
+  <link rel="icon" href="assets/ks_trademark_logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <a class="skip" href="#packet">Skip to the form</a>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <img src="assets/ks_trademark_logo.jpg" width="750" height="300" alt="Key Spot by Quality SAP">
+          <div>
+            <p class="eyebrow">Owners Advocate Network</p>
+            <h1>Client onboarding</h1>
+          </div>
+        </div>
+        <div class="header-contact">
+          <a href="tel:+15132686965">(513) 268-6965</a>
+          <a href="mailto:ownersadvocate20@gmail.com">ownersadvocate20@gmail.com</a>
+        </div>
+      </div>
+    </header>
+    <p class="notice"><strong>Do not enter health information, Social Security numbers, or card numbers.</strong> Your draft stays in this browser until you email it.</p>
+
+    <main>
+      <div class="progress-top">
+        <p class="kicker" id="step-kicker">Step 1 of 5 · Contact</p>
+        <button type="button" class="text-btn muted" id="reset">Reset draft</button>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Form progress">
+        <span id="bar-fill"></span>
+      </div>
+      <p class="save-state" id="save-state"></p>
+
+      <nav aria-label="Steps">
+        <ol class="steps">
+          <li><button type="button" data-goto="0">1 Contact</button></li>
+          <li><button type="button" data-goto="1">2 Choose</button></li>
+          <li><button type="button" data-goto="2">3 Details</button></li>
+          <li><button type="button" data-goto="3">4 Sign</button></li>
+          <li><button type="button" data-goto="4">5 Review</button></li>
+        </ol>
+      </nav>
+      <p id="banner" class="banner" role="alert" hidden></p>
+
+      <form id="packet" autocomplete="on" novalidate>
+        <section class="step" data-step="0">
+          <h2>Your contact details</h2>
+          <p class="lede">Entered once and reused on every section. Fields marked <span class="req">*</span> are required.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="contactName">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="contactName" name="contactName" type="text" autocomplete="name" aria-required="true">
+              <p class="error" id="error-contactName" hidden></p>
+            </div>
+            <div class="field">
+              <label for="organization">Organization</label>
+              <input id="organization" name="organization" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-required="true">
+              <p class="error" id="error-email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-required="true">
+              <p class="error" id="error-phone" hidden></p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="roleTitle">Role or title</label>
+              <input id="roleTitle" name="roleTitle" type="text" autocomplete="organization-title">
+            </div>
+            <div class="field">
+              <label for="contactMethod">Best way to reach you</label>
+              <select id="contactMethod" name="contactMethod">
+                <option value="">Select</option>
+                <option>Phone call</option>
+                <option>Text</option>
+                <option>Email</option>
+                <option>Español / bilingual</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="contactTime">Best time to reach you</label>
+            <input id="contactTime" name="contactTime" type="text" placeholder="Weekday afternoons">
+          </div>
+          <div class="field">
+            <label for="address">Mailing address</label>
+            <input id="address" name="address" type="text" autocomplete="street-address">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2">
+            </div>
+            <div class="field">
+              <label for="state">State</label>
+              <input id="state" name="state" type="text" autocomplete="address-level1" placeholder="OH">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="zip">ZIP</label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code">
+            </div>
+            <div class="field">
+              <label for="website">Website or social</label>
+              <input id="website" name="website" type="text" autocomplete="url">
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="1" hidden>
+          <h2>What do you need?</h2>
+          <p class="lede">Pick every section you want. You will only fill out those parts.</p>
+          <div id="pick">
+            <fieldset>
+              <legend>New client services</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="checkbox" name="pick" value="readiness" data-label="Real estate project readiness"><span><strong>Real estate project readiness</strong><small>Prep and packaging for a property project.</small></span></label>
+                <label class="choice"><input type="checkbox" name="pick" value="grants" data-label="Grant writing"><span><strong>Grant writing &amp; funding navigation</strong><small>Find funding and prepare applications.</small></span></label>
+                <label class="choice"><input type="checkbox" name="pick" value="ambassador" data-label="Brand ambassador"><span><strong>Brand ambassador &amp; networking</strong><small>Events, outreach, and Key Spot connections.</small></span></label>
+                <label class="choice"><input type="checkbox" name="pick" value="coo" data-label="Fractional COO"><span><strong>Fractional COO / operations</strong><small>Part-time help running day-to-day work.</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Projects</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="checkbox" name="pick" value="agreement" data-label="Project agreement"><span><strong>Project master agreement</strong><small>Choose a tier and set the scope.</small></span></label>
+                <label class="choice"><input type="checkbox" name="pick" value="bid" data-label="Site bid"><span><strong>Site bid &amp; quote</strong><small>Request a price for site work or a facility.</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Property</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="checkbox" name="pick" value="match" data-label="Property match"><span><strong>Property &amp; asset match</strong><small>Search for a home, investment, or workspace.</small></span></label>
+                <label class="choice"><input type="checkbox" name="pick" value="fsbo" data-label="FSBO pre-listing"><span><strong>FSBO pre-listing</strong><small>Estimate net proceeds and prep a sale.</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Programs</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="checkbox" name="pick" value="cs" data-label="Ohio CS Promise"><span><strong>Ohio CS Promise 2026–2027</strong><small>Free computer science courses for grades 7–12.</small></span></label>
+                <label class="choice"><input type="checkbox" name="pick" value="care" data-label="Care navigation"><span><strong>Care navigation &amp; partner inquiry</strong><small>Non-clinical support, or a partner referral.</small></span></label>
+              </div>
+            </fieldset>
+            <p class="error" id="error-pick" hidden></p>
+          </div>
+        </section>
+
+        <section class="step" data-step="2" id="step-details" hidden>
+          <h2>Your details</h2>
+          <p class="context-line" hidden></p>
+          <div id="detail-nav" class="detail-nav" hidden></div>
+          <p id="details-empty" class="lede">Go back and choose at least one section.</p>
+
+          <div class="block" id="detail-services" data-requires="service" data-short="Services" hidden>
+            <h3>Service setup</h3>
+            <div class="field">
+              <label for="goals">What do you want to accomplish? <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="goals" name="goals" rows="3"></textarea>
+              <p class="error" id="error-goals" hidden></p>
+            </div>
+            <h4>Schedule and budget</h4>
+            <div class="grid-2">
+              <div class="field">
+                <label for="startDate">Start date</label>
+                <input id="startDate" name="startDate" type="date">
+              </div>
+              <div class="field">
+                <label for="duration">Duration</label>
+                <input id="duration" name="duration" type="text" placeholder="3 months">
+              </div>
+            </div>
+            <div class="field">
+              <label for="engagementBudget">Engagement budget</label>
+              <input id="engagementBudget" name="engagementBudget" type="text" placeholder="$5,000–$15,000">
+            </div>
+            <fieldset>
+              <legend>Communities</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="region" value="United States"> United States</label>
+                <label><input type="checkbox" name="region" value="Puerto Rico"> Puerto Rico</label>
+                <label><input type="checkbox" name="region" value="Other"> Other</label>
+              </div>
+            </fieldset>
+            <div class="field" id="region-other-wrap" hidden>
+              <label for="regionOther">Where else?</label>
+              <input id="regionOther" name="regionOther" type="text">
+            </div>
+            <fieldset>
+              <legend>How often should we update you?</legend>
+              <div class="pills">
+                <label><input type="radio" name="reporting" value="Weekly"> Weekly</label>
+                <label><input type="radio" name="reporting" value="Bi-weekly"> Bi-weekly</label>
+                <label><input type="radio" name="reporting" value="Monthly"> Monthly</label>
+              </div>
+            </fieldset>
+            <h4>Key Spot</h4>
+            <div class="field">
+              <label for="keyspot">How should this help families using the Key Spot app?</label>
+              <textarea id="keyspot" name="keyspot" rows="2"></textarea>
+            </div>
+            <fieldset>
+              <legend>Interest in hosting CS or AI courses at Key Spot?</legend>
+              <div class="pills">
+                <label><input type="radio" name="courseHost" value="Yes"> Yes</label>
+                <label><input type="radio" name="courseHost" value="Maybe"> Maybe</label>
+                <label><input type="radio" name="courseHost" value="No"> No</label>
+              </div>
+            </fieldset>
+            <h4>Payment</h4>
+            <div class="grid-2">
+              <div class="field">
+                <label for="payModel">Payment model</label>
+                <select id="payModel" name="payModel">
+                  <option value="">Select</option>
+                  <option>Donation</option>
+                  <option>Retainer</option>
+                  <option>Project</option>
+                  <option>Grant-funded</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="investment">Estimated investment</label>
+                <input id="investment" name="investment" type="text" placeholder="$">
+              </div>
+            </div>
+            <div class="field">
+              <label for="payMethod">Payment method</label>
+              <select id="payMethod" name="payMethod">
+                <option value="">Select</option>
+                <option>ACH</option>
+                <option>Card</option>
+                <option>Grant / sponsor</option>
+                <option>Donation</option>
+                <option>Other</option>
+              </select>
+              <p class="hint">Need projections? <a href="https://sba-loan-3-year-financial-projections.ai.studio/" target="_blank" rel="noopener">Free SBA 3-year calculator</a>.</p>
+            </div>
+            <div class="field">
+              <label for="serviceNotes">Notes</label>
+              <textarea id="serviceNotes" name="serviceNotes" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="block" id="detail-project" data-requires="project" data-short="Project" hidden>
+            <h3>Project</h3>
+            <p class="hint" data-requires="both" hidden>Agreement and quote are one section, so you enter the project once.</p>
+            <div class="field">
+              <label for="projectTitle">Project title <span class="req" aria-hidden="true">*</span></label>
+              <input id="projectTitle" name="projectTitle" type="text" aria-required="true">
+              <p class="error" id="error-projectTitle" hidden></p>
+            </div>
+            <div class="field">
+              <label for="projectLocation">Project location</label>
+              <input id="projectLocation" name="projectLocation" type="text">
+            </div>
+            <div class="field">
+              <label id="scope-label" for="projectScope"><span id="scope-label-text">What is included and excluded?</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="projectScope" name="projectScope" rows="3" aria-required="true"></textarea>
+              <p class="error" id="error-projectScope" hidden></p>
+            </div>
+
+            <div data-requires="agreement">
+              <h4>Agreement</h4>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="sponsor">Project sponsor</label>
+                  <input id="sponsor" name="sponsor" type="text">
+                </div>
+                <div class="field">
+                  <label for="processOwner">Process owner</label>
+                  <input id="processOwner" name="processOwner" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="problem">Problem to solve</label>
+                <textarea id="problem" name="problem" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="smartGoal">Project goal</label>
+                <textarea id="smartGoal" name="smartGoal" rows="2" placeholder="What will be true when this is done, and how will you measure it?"></textarea>
+              </div>
+              <fieldset id="tier">
+                <legend>Tier <span class="req" aria-hidden="true">*</span></legend>
+                <div class="tier-list">
+                  <label class="tier"><input type="radio" name="tier" value="Tier 1 — Basic Setup (under $25,000)"><span><strong>Tier 1 — Basic Setup</strong><small>Under $25,000</small></span></label>
+                  <label class="tier"><input type="radio" name="tier" value="Tier 2 — Business Manager ($25,000–$100,000)"><span><strong>Tier 2 — Business Manager</strong><small>$25,000–$100,000</small></span></label>
+                  <label class="tier"><input type="radio" name="tier" value="Tier 3 — Executive Advocate ($100,000–$250,000+)"><span><strong>Tier 3 — Executive Advocate</strong><small>$100,000–$250,000+</small></span></label>
+                </div>
+                <p class="hint">The tier fee does not include real estate, referral, or grant success fees. Those use a separate agreement.</p>
+                <p class="error" id="error-tier" hidden></p>
+              </fieldset>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="totalBudget">Total project budget</label>
+                  <input id="totalBudget" name="totalBudget" type="text">
+                </div>
+                <div class="field">
+                  <label for="retainer">Retainer</label>
+                  <input id="retainer" name="retainer" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="paymentPlan">Payment plan</label>
+                <textarea id="paymentPlan" name="paymentPlan" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div data-requires="bid">
+              <h4>Quote</h4>
+              <fieldset id="bidClass">
+                <legend>Project type <span class="req" aria-hidden="true">*</span></legend>
+                <div class="checks">
+                  <label><input type="checkbox" name="bidClass" value="Commercial facility"> Commercial facility</label>
+                  <label><input type="checkbox" name="bidClass" value="Residential renovation"> Residential renovation</label>
+                  <label><input type="checkbox" name="bidClass" value="Workforce hub"> Workforce hub</label>
+                  <label><input type="checkbox" name="bidClass" value="Specialty infrastructure"> Specialty infrastructure</label>
+                </div>
+                <p class="error" id="error-bidClass" hidden></p>
+              </fieldset>
+              <fieldset id="bidBudget">
+                <legend>Quote budget <span class="req" aria-hidden="true">*</span></legend>
+                <div class="tier-list two">
+                  <label class="tier"><input type="radio" name="bidBudget" value="Under $25,000"><span>Under $25,000</span></label>
+                  <label class="tier"><input type="radio" name="bidBudget" value="$25,000–$100,000"><span>$25,000–$100,000</span></label>
+                  <label class="tier"><input type="radio" name="bidBudget" value="$100,000–$250,000"><span>$100,000–$250,000</span></label>
+                  <label class="tier"><input type="radio" name="bidBudget" value="$250,000+"><span>$250,000+</span></label>
+                </div>
+                <p class="error" id="error-bidBudget" hidden></p>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="block" id="detail-match" data-requires="match" data-short="Property match" hidden>
+            <h3>Property &amp; asset match</h3>
+            <p class="hint">Ohio license SAL.2026004798 · Plum Tree Realty REC.2011001311. Outside Ohio, we refer you to a local broker.</p>
+            <fieldset id="matchFor">
+              <legend>What are you looking for? <span class="req" aria-hidden="true">*</span></legend>
+              <div class="tier-list">
+                <label class="tier"><input type="radio" name="matchFor" value="A home to live in"><span>A home to live in</span></label>
+                <label class="tier"><input type="radio" name="matchFor" value="Commercial or expansion space"><span>Commercial or expansion space</span></label>
+                <label class="tier"><input type="radio" name="matchFor" value="Investment or workforce housing"><span>Investment or workforce housing</span></label>
+                <label class="tier"><input type="radio" name="matchFor" value="Something else"><span>Something else</span></label>
+              </div>
+              <p class="error" id="error-matchFor" hidden></p>
+            </fieldset>
+            <div class="field" id="match-other-wrap" hidden>
+              <label for="matchOther">Describe it</label>
+              <input id="matchOther" name="matchOther" type="text">
+            </div>
+            <div class="field">
+              <label for="matchLocation">Target location <span class="req" aria-hidden="true">*</span></label>
+              <input id="matchLocation" name="matchLocation" type="text" placeholder="City, ZIP, or corridor" aria-required="true">
+              <p class="error" id="error-matchLocation" hidden></p>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="beds">Bedrooms</label>
+                <select id="beds" name="beds">
+                  <option value="">Select</option>
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                  <option>5</option><option>6</option><option>7+</option><option>N/A</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="baths">Bathrooms</label>
+                <select id="baths" name="baths">
+                  <option value="">Select</option>
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                  <option>5</option><option>6</option><option>7+</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="sqft">Size</label>
+                <select id="sqft" name="sqft">
+                  <option value="">Select</option>
+                  <option>Under 1,000 sq ft</option>
+                  <option>1,000–2,500 sq ft</option>
+                  <option>2,500–5,000 sq ft</option>
+                  <option>5,000–10,000 sq ft</option>
+                  <option>10,000+ sq ft</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="matchBudget">Budget</label>
+                <select id="matchBudget" name="matchBudget">
+                  <option value="">Select</option>
+                  <option>Under $300,000</option>
+                  <option>$300,000–$500,000</option>
+                  <option>$500,000–$700,000</option>
+                  <option>$700,000–$1,000,000</option>
+                  <option>$1,000,000–$2,000,000</option>
+                  <option>Over $2,000,000</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="matchTimeline">When do you need it? <span class="req" aria-hidden="true">*</span></label>
+              <select id="matchTimeline" name="matchTimeline" aria-required="true">
+                <option value="">Select</option>
+                <option>Immediate (under 30 days)</option>
+                <option>1–2 months</option>
+                <option>3–4 months</option>
+                <option>6+ months</option>
+              </select>
+              <p class="error" id="error-matchTimeline" hidden></p>
+            </div>
+            <fieldset id="hasAgent">
+              <legend>Are you already working with an agent? <span class="req" aria-hidden="true">*</span></legend>
+              <div class="pills">
+                <label><input type="radio" name="hasAgent" value="Yes"> Yes</label>
+                <label><input type="radio" name="hasAgent" value="No"> No</label>
+              </div>
+              <p class="error" id="error-hasAgent" hidden></p>
+            </fieldset>
+          </div>
+
+          <div class="block" id="detail-fsbo" data-requires="fsbo" data-short="FSBO" hidden>
+            <h3>FSBO pre-listing</h3>
+            <p class="hint">Compare a $500 flat-fee MLS plan with a traditional commission and an unlisted sale. Your contact details from step 1 are used for the seller.</p>
+            <div class="field">
+              <label for="fsboAddress">Property address <span class="req" aria-hidden="true">*</span></label>
+              <input id="fsboAddress" name="fsboAddress" type="text" aria-required="true">
+              <p class="error" id="error-fsboAddress" hidden></p>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fsboPrice">Sale price <span class="req" aria-hidden="true">*</span></label>
+                <input id="fsboPrice" name="fsboPrice" type="number" min="0" step="1000" inputmode="decimal" aria-required="true">
+                <p class="error" id="error-fsboPrice" hidden></p>
+              </div>
+              <div class="field">
+                <label for="fsboMortgage">Mortgage payoff</label>
+                <input id="fsboMortgage" name="fsboMortgage" type="number" min="0" step="1000" inputmode="decimal">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fsboBeds">Beds</label>
+                <input id="fsboBeds" name="fsboBeds" type="number" min="0" step="1">
+              </div>
+              <div class="field">
+                <label for="fsboBaths">Baths</label>
+                <input id="fsboBaths" name="fsboBaths" type="number" min="0" step="0.5">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fsboSqft">Sq ft</label>
+                <input id="fsboSqft" name="fsboSqft" type="number" min="0" step="10">
+              </div>
+              <div class="field">
+                <label for="fsboYear">Year built</label>
+                <input id="fsboYear" name="fsboYear" type="number" min="1800" max="2027" step="1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fsboLot">Lot</label>
+              <input id="fsboLot" name="fsboLot" type="text" placeholder="0.18 acre">
+            </div>
+            <fieldset>
+              <legend>Updates</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="feature" value="New roof"> New roof</label>
+                <label><input type="checkbox" name="feature" value="New HVAC"> New HVAC</label>
+                <label><input type="checkbox" name="feature" value="New windows"> New windows</label>
+                <label><input type="checkbox" name="feature" value="Updated kitchen and bath"> Updated kitchen and bath</label>
+                <label><input type="checkbox" name="feature" value="New flooring"> New flooring</label>
+                <label><input type="checkbox" name="feature" value="Fresh landscaping"> Fresh landscaping</label>
+                <label><input type="checkbox" name="feature" value="Finished basement"> Finished basement</label>
+                <label><input type="checkbox" name="feature" value="Fenced yard"> Fenced yard</label>
+                <label><input type="checkbox" name="feature" value="Updated electrical or plumbing"> Updated electrical or plumbing</label>
+              </div>
+            </fieldset>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fsboClosing">Closing costs %</label>
+                <input id="fsboClosing" name="fsboClosing" type="number" min="0" max="10" step="0.25" value="1.5">
+              </div>
+              <div class="field">
+                <label for="fsboBuyer">Buyer broker %</label>
+                <input id="fsboBuyer" name="fsboBuyer" type="number" min="0" max="6" step="0.5" value="2.5">
+              </div>
+            </div>
+            <div class="results">
+              <div><span>Flat-fee net</span><strong id="net-a">—</strong></div>
+              <div><span>Traditional net</span><strong id="net-b">—</strong></div>
+              <div><span>Unlisted, minus 5%</span><strong id="net-c">—</strong></div>
+            </div>
+            <p class="hint" id="fee-saved">Enter a sale price to compare nets. Estimates only.</p>
+            <div class="field">
+              <label for="fsboTrack">Listing track <span class="req" aria-hidden="true">*</span></label>
+              <select id="fsboTrack" name="fsboTrack" aria-required="true">
+                <option value="">Select</option>
+                <option>$500 flat-fee MLS via Plum Tree Realty</option>
+                <option>Guided FSBO with OAN support</option>
+                <option>Full-service listing with Becky Hoerst, KW Seven Hills</option>
+                <option>Decide at the walkthrough</option>
+              </select>
+              <p class="hint">Flat-fee MLS is through Plum Tree Realty. Full-service listing is with Becky Hoerst at Keller Williams Seven Hills.</p>
+              <p class="error" id="error-fsboTrack" hidden></p>
+            </div>
+            <div class="field">
+              <label for="fsboTimeline">Ideal closing</label>
+              <select id="fsboTimeline" name="fsboTimeline">
+                <option value="">Select</option>
+                <option>Under 30 days</option>
+                <option>30–60 days</option>
+                <option>60–90 days or more</option>
+                <option>Just exploring</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend>Prep checklist</legend>
+              <p class="hint" id="audit-score">0 of 8 ready</p>
+              <ul class="check-list">
+                <li><label><input type="checkbox" name="audit" value="Ohio disclosure reviewed"> Ohio disclosure reviewed</label></li>
+                <li><label><input type="checkbox" name="audit" value="Lead-paint disclosure handled"> Lead-paint disclosure handled</label></li>
+                <li><label><input type="checkbox" name="audit" value="Recent sales compared"> Recent sales compared</label></li>
+                <li><label><input type="checkbox" name="audit" value="Photos ready"> Photos ready</label></li>
+                <li><label><input type="checkbox" name="audit" value="Home is show-ready"> Home is show-ready</label></li>
+                <li><label><input type="checkbox" name="audit" value="Plan to verify buyer funds"> Plan to verify buyer funds</label></li>
+                <li><label><input type="checkbox" name="audit" value="Showing times and lockbox planned"> Showing times and lockbox planned</label></li>
+                <li><label><input type="checkbox" name="audit" value="Title company and payoff requested"> Title company and payoff requested</label></li>
+              </ul>
+              <p class="hint">Ohio sellers of 1–4 unit homes usually must give the residential disclosure before a contract. Homes built before 1978 also need a lead-paint disclosure. This checklist is only a prep aid.</p>
+            </fieldset>
+            <div class="field">
+              <label for="fsboNotes">Why you are selling, and any mortgage or repair notes</label>
+              <textarea id="fsboNotes" name="fsboNotes" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="block" id="detail-cs" data-requires="cs" data-short="CS Promise" hidden>
+            <h3>Ohio CS Promise 2026–2027</h3>
+            <p class="hint">Free courses for grades 7–12: AI for Life (290210) and Website Development (290160). The parent or guardian is the contact from step 1. Class codes come after enrollment. <a href="https://www.khanacademy.org/join" target="_blank" rel="noopener">Khan Academy join</a> · <a href="https://www.linkedupconnect.org" target="_blank" rel="noopener">LinkedUp Connect</a></p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="studentName">Student name <span class="req" aria-hidden="true">*</span></label>
+                <input id="studentName" name="studentName" type="text" aria-required="true">
+                <p class="error" id="error-studentName" hidden></p>
+              </div>
+              <div class="field">
+                <label for="grade">Grade <span class="req" aria-hidden="true">*</span></label>
+                <select id="grade" name="grade" aria-required="true">
+                  <option value="">Select</option>
+                  <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+                  <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+                </select>
+                <p class="error" id="error-grade" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="school">School <span class="req" aria-hidden="true">*</span></label>
+              <input id="school" name="school" type="text" aria-required="true">
+              <p class="error" id="error-school" hidden></p>
+            </div>
+            <fieldset id="course">
+              <legend>Course <span class="req" aria-hidden="true">*</span></legend>
+              <div class="checks">
+                <label><input type="checkbox" name="course" value="AI for Life (290210)"> AI for Life (290210)</label>
+                <label><input type="checkbox" name="course" value="Website Development (290160)"> Website Development (290160)</label>
+              </div>
+              <p class="error" id="error-course" hidden></p>
+            </fieldset>
+            <div class="field">
+              <label for="schoolOffers">Does the school already offer these courses?</label>
+              <select id="schoolOffers" name="schoolOffers">
+                <option value="">Not sure</option>
+                <option>No</option>
+                <option>Yes</option>
+              </select>
+              <p class="hint" id="cs-offer-note" hidden>The free promise applies when a school does not offer the course. We will confirm this with you.</p>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="parentAccess">Parent wants free course access too?</label>
+                <select id="parentAccess" name="parentAccess">
+                  <option value="">Select</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="meetups">Monthly family meet-up?</label>
+                <select id="meetups" name="meetups">
+                  <option value="">Select</option>
+                  <option>Yes</option>
+                  <option>Maybe</option>
+                  <option>No</option>
+                </select>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Workforce interest</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="workforce" value="Job shadow"> Job shadow</label>
+                <label><input type="checkbox" name="workforce" value="Internship"> Internship</label>
+                <label><input type="checkbox" name="workforce" value="Apprenticeship"> Apprenticeship</label>
+              </div>
+            </fieldset>
+            <label class="checkline"><input type="checkbox" id="csConsent" name="csConsent" value="yes"> I am the parent or guardian and I consent to this application.</label>
+            <p class="error" id="error-csConsent" hidden></p>
+          </div>
+
+          <div class="block" id="detail-care" data-requires="care" data-short="Care navigation" hidden>
+            <h3>Care navigation &amp; partner inquiry</h3>
+            <p class="hint">Non-clinical help for families and partners, including Florida work with <a href="https://lvgroups.com" target="_blank" rel="noopener">LV Consulting Group</a>. Describe the support you want, not a medical history.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="careRole">I am <span class="req" aria-hidden="true">*</span></label>
+                <select id="careRole" name="careRole" aria-required="true">
+                  <option value="">Select</option>
+                  <option>A family member or caregiver</option>
+                  <option>A homeowner</option>
+                  <option>A small-business owner</option>
+                  <option>A veteran or military family</option>
+                  <option>A referral partner</option>
+                  <option>A provider or organization</option>
+                  <option>A nonprofit partner</option>
+                </select>
+                <p class="error" id="error-careRole" hidden></p>
+              </div>
+              <div class="field">
+                <label for="careWhere">Where <span class="req" aria-hidden="true">*</span></label>
+                <select id="careWhere" name="careWhere" aria-required="true">
+                  <option value="">Select</option>
+                  <option>Greater Cincinnati / Ohio</option>
+                  <option>South Florida</option>
+                  <option>Florida, virtual</option>
+                  <option>Somewhere else</option>
+                </select>
+                <p class="error" id="error-careWhere" hidden></p>
+              </div>
+            </div>
+            <fieldset id="careNeed">
+              <legend>What kind of help? <span class="req" aria-hidden="true">*</span></legend>
+              <div class="checks">
+                <label><input type="checkbox" name="careNeed" value="Care navigation"> Care navigation</label>
+                <label><input type="checkbox" name="careNeed" value="Caregiver workshops"> Caregiver workshops</label>
+                <label><input type="checkbox" name="careNeed" value="Peer support"> Peer support</label>
+                <label><input type="checkbox" name="careNeed" value="Rides to appointments"> Rides to appointments</label>
+                <label><input type="checkbox" name="careNeed" value="Housing accessibility"> Housing accessibility</label>
+                <label><input type="checkbox" name="careNeed" value="Business continuity"> Business continuity</label>
+                <label><input type="checkbox" name="careNeed" value="Telehealth access help"> Telehealth access help</label>
+                <label><input type="checkbox" name="careNeed" value="Provider directory"> Provider directory</label>
+                <label><input type="checkbox" name="careNeed" value="A workshop or partner intro"> A workshop or partner intro</label>
+              </div>
+              <p class="error" id="error-careNeed" hidden></p>
+            </fieldset>
+            <div class="field">
+              <label for="careNotes">Anything else we should know?</label>
+              <textarea id="careNotes" name="careNotes" rows="2"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="3" hidden>
+          <h2>Sign</h2>
+          <p class="lede">Draw or type your name. One signature covers every section you selected.</p>
+          <p class="context-line" hidden></p>
+          <div class="field">
+            <label for="signature">Signature <span class="req" aria-hidden="true">*</span></label>
+            <canvas id="signature" class="pad" width="900" height="280" tabindex="0" aria-label="Draw your signature"></canvas>
+            <p class="hint"><button type="button" class="text-btn" id="clear-signature">Clear drawing</button></p>
+            <p class="error" id="error-signature" hidden></p>
+          </div>
+          <div class="field">
+            <label for="signatureTyped">Or type your signature</label>
+            <input id="signatureTyped" name="signatureTyped" type="text" autocomplete="off">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="signerName">Printed name <span class="req" aria-hidden="true">*</span></label>
+              <input id="signerName" name="signerName" type="text" aria-required="true">
+              <p class="error" id="error-signerName" hidden></p>
+            </div>
+            <div class="field">
+              <label for="signerTitle">Title, if any</label>
+              <input id="signerTitle" name="signerTitle" type="text">
+            </div>
+          </div>
+          <div class="field">
+            <label for="signatureDate">Date <span class="req" aria-hidden="true">*</span></label>
+            <input id="signatureDate" name="signatureDate" type="date" aria-required="true">
+            <p class="error" id="error-signatureDate" hidden></p>
+          </div>
+          <div class="field">
+            <label class="checkline"><input type="checkbox" id="ackAccurate" name="ackAccurate" value="yes"> I am authorized to send this, and the information is accurate. OAN will confirm scope in a follow-up.</label>
+            <p class="error" id="error-ackAccurate" hidden></p>
+          </div>
+          <div class="field">
+            <label class="checkline"><input type="checkbox" id="ackNoSensitive" name="ackNoSensitive" value="yes"> I did not enter health information, Social Security numbers, or card numbers.</label>
+            <p class="error" id="error-ackNoSensitive" hidden></p>
+          </div>
+          <div class="field" data-requires="agreement" hidden>
+            <label class="checkline"><input type="checkbox" id="ackTier" name="ackTier" value="yes"> I accept the tier I selected. Commissions and success fees need a separate agreement.</label>
+            <p class="error" id="error-ackTier" hidden></p>
+          </div>
+          <div class="field" data-requires="realestate" hidden>
+            <label class="checkline"><input type="checkbox" id="ackRealEstate" name="ackRealEstate" value="yes"> I understand Ohio real estate uses Plum Tree Realty and other states are referred out. This form is not an agency agreement.</label>
+            <p class="error" id="error-ackRealEstate" hidden></p>
+          </div>
+        </section>
+
+        <section class="step" data-step="4" hidden>
+          <h2>Review and send</h2>
+          <p class="context-line" hidden></p>
+          <div id="review-gaps" hidden>
+            <p class="lede">Finish these before you print or email.</p>
+            <ul id="gap-list"></ul>
+          </div>
+          <p class="lede">This is the packet that will print and email. <button type="button" class="text-btn" id="edit-picks">Change sections</button></p>
+          <div id="review-body"></div>
+          <div class="review-actions">
+            <button type="button" class="btn" id="btn-print">Print / Save PDF</button>
+            <button type="button" class="btn" id="btn-email">Email packet</button>
+            <button type="button" class="btn secondary" id="btn-copy">Copy summary</button>
+            <button type="button" class="btn secondary" id="btn-json">Download JSON</button>
+            <a class="btn secondary" href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot" target="_blank" rel="noopener">Book orientation</a>
+          </div>
+          <p class="hint">Email opens your mail app to ownersadvocate20@gmail.com. Nothing is stored on a server.</p>
+        </section>
+      </form>
+
+      <div class="dock" id="dock">
+        <button type="button" class="btn secondary" id="back">Back</button>
+        <button type="button" class="btn" id="next">Continue</button>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p><strong>Denise Hernandez</strong>, Lead PMP, REALTOR®</p>
+        <p>Owners Agency LTD DBA OAN at Key Spot App and Event Center</p>
+        <p>10088 Springfield Pike, Ste 100, Cincinnati, OH 45215</p>
+        <p><a href="tel:+15132686965">(513) 268-6965</a> · <a href="mailto:ownersadvocate20@gmail.com">ownersadvocate20@gmail.com</a></p>
+        <p>Ohio Real Estate Salesperson SAL.2026004798 · Plum Tree Realty, LLC REC.2011001311</p>
+        <p>9078 Union Centre Blvd Ste 350, West Chester, OH 45069-4992</p>
+        <p>Real estate outside Ohio is referred to a licensed broker in that state. Equal Housing Opportunity.</p>
+        <ul class="footer-links">
+          <li><a href="https://www.keyspotapp.com" target="_blank" rel="noopener">Key Spot App</a></li>
+          <li><a href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot" target="_blank" rel="noopener">Sign-up &amp; orientation</a></li>
+          <li><a href="https://sba-loan-3-year-financial-projections.ai.studio/" target="_blank" rel="noopener">SBA 3-year projections</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+  <div id="print-packet" class="print-packet"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p>This page needs JavaScript to move through the form. It still does not send data to a server.</p></noscript>
+  <script src="js/app.js"></script>
+</body>
+</html>
