@@ -6,6 +6,7 @@
   const KEY = "oan-keyspot-onboarding-v1";
   const STEPS = ["Contact", "Choose", "Details", "Sign", "Review"];
   const SERVICES = ["readiness", "grants", "ambassador", "coo"];
+  const FORMSPREE_ENDPOINT = document.querySelector('meta[name="formspree-endpoint"]')?.content.trim() || "";
 
   const form = document.getElementById("packet");
   const canvas = document.getElementById("signature");
@@ -18,6 +19,7 @@
   let saveTimer = 0;
   let drawing = false;
   let lastPoint = null;
+  let registeredEmail = "";
 
   const $ = (id) => document.getElementById(id);
 
@@ -795,6 +797,43 @@
     return href;
   }
 
+  async function sendToFormspree(fields) {
+    if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(FORMSPREE_ENDPOINT)) {
+      throw new Error("Formspree is not configured. Add your form URL to the formspree-endpoint meta tag.");
+    }
+
+    const body = new FormData();
+    Object.entries(fields).forEach(([name, value]) => {
+      if (value === undefined || value === null || value === "") return;
+      if (typeof Blob !== "undefined" && value instanceof Blob) body.append(name, value, "signature.png");
+      else body.append(name, String(value));
+    });
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body
+    });
+    let result = {};
+    try {
+      result = await response.json();
+    } catch (error) {
+      result = {};
+    }
+    if (!response.ok) {
+      const details = Array.isArray(result.errors)
+        ? result.errors.map((item) => item.message).filter(Boolean).join(" ")
+        : "";
+      throw new Error(details || "Formspree could not accept this submission (HTTP " + response.status + ").");
+    }
+    return result;
+  }
+
+  function setFormStatus(id, message, isError) {
+    const status = $(id);
+    status.textContent = message;
+    status.classList.toggle("form-status-error", !!isError);
+  }
+
   function onEdit(event) {
     if (mute) return;
     if (event.target.id === "contactName" && !$("signerName").dataset.touched) {
@@ -865,6 +904,31 @@
       fillPacket($("print-packet"), "print");
       window.print();
     });
+    $("btn-submit").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const errors = allErrors();
+      if (errors.length) { reveal(errors); return; }
+      button.disabled = true;
+      setFormStatus("onboarding-status", "Submitting your packet…");
+      try {
+        const signatureImage = hasInk ? await (await fetch(storedSig)).blob() : "";
+        await sendToFormspree({
+          form_type: "client_onboarding",
+          _subject: "OAN client onboarding — " + (val("contactName") || "New client"),
+          _replyto: val("email"),
+          name: val("contactName"),
+          email: val("email"),
+          phone: val("phone"),
+          message: packetText(),
+          signature_image: signatureImage
+        });
+        setFormStatus("onboarding-status", "Your onboarding packet was submitted to OAN.");
+      } catch (error) {
+        setFormStatus("onboarding-status", error.message || "The packet could not be submitted. Please try again.", true);
+      } finally {
+        button.disabled = false;
+      }
+    });
     $("btn-json").addEventListener("click", () => {
       const payload = {
         form: "OAN at Key Spot client onboarding",
@@ -898,18 +962,48 @@
       window.location.href = mailto(full);
     });
     window.addEventListener("beforeprint", () => fillPacket($("print-packet"), "print"));
+
+    const registrationForm = $("email-registration-form");
+    registrationForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!registrationForm.reportValidity()) return;
+      const button = registrationForm.querySelector('button[type="submit"]');
+      const email = registrationForm.elements.namedItem("email").value.trim();
+      button.disabled = true;
+      setFormStatus("registration-status", "Registering your email…");
+      try {
+        await sendToFormspree({
+          form_type: "email_registration",
+          _subject: "OAN email updates registration",
+          _replyto: email,
+          name: registrationForm.elements.namedItem("name").value.trim(),
+          email,
+          email_consent: "yes"
+        });
+        registeredEmail = email;
+        registrationForm.reset();
+        setFormStatus("registration-status", "You’re registered for OAN email updates.");
+      } catch (error) {
+        setFormStatus("registration-status", error.message || "Registration could not be submitted. Please try again.", true);
+      } finally {
+        button.disabled = false;
+      }
+    });
   }
 
   function agentReply(question) {
     const text = question.toLowerCase();
-    if (/home|house|property|mortgage|buy/.test(text)) {
-      return "For homeownership, start with a realistic budget, a mortgage pre-approval, and a list of must-have features. We can help you compare readiness, grants, property options, and next steps before you make an offer.";
+    if (/retire|retirement|sell|exit|transition|succession/.test(text)) {
+      return "Owner sale and retirement plan:\n1. Set a target exit date, desired retirement income, and the role you want after the transition.\n2. Organize financial statements, contracts, assets, operating processes, and customer concentration; seek an independent valuation.\n3. Compare a sale, succession, and gradual transition with qualified legal, tax, and financial advisors, then build a timeline to reduce dependence on you.";
+    }
+    if (/home.?based business|home business/.test(text)) {
+      return "Home-based business startup plan:\n1. Define one offer, a target customer, and a low-cost way to test demand.\n2. Check local home-occupation rules, insurance, and business registration requirements with qualified professionals.\n3. Set a startup budget and 90-day cash-flow target, run a small pilot, and review results weekly.";
     }
     if (/business|company|startup|sba|small owner|entrepreneur/.test(text)) {
       return "For business ownership, begin with the customer problem, a simple financial plan, and the legal/operational structure that fits. We can help clarify readiness, funding options, bids, and a 3-year projection before you move forward.";
     }
-    if (/retire|retirement|sell|exit|transition|succession/.test(text)) {
-      return "Retiring as an owner can mean stepping back, selling, or passing ownership to a successor. Start by defining the lifestyle you want, a target timeline, and the income or sale value you need. We can then help organize the ownership transition.";
+    if (/home|house|property|mortgage|buy/.test(text)) {
+      return "For homeownership, start with a realistic budget, a mortgage pre-approval, and a list of must-have features. We can help you compare readiness, grants, property options, and next steps before you make an offer.";
     }
     if (/grant|fund|loan|finance|money/.test(text)) {
       return "Start by separating grants, loans, and personal capital. Review eligibility, total project cost, repayment terms, and deadlines before applying. Our onboarding sections can help organize grants or SBA planning.";
@@ -936,12 +1030,36 @@
       if (open) setTimeout(() => input.focus(), 0);
     }
 
-    function addMessage(text, role) {
+    function addMessage(text, role, question) {
       const message = document.createElement("div");
       message.className = "chat-message " + role;
       const paragraph = document.createElement("p");
       paragraph.textContent = text;
       message.append(paragraph);
+      if (role === "agent") {
+        const sendButton = el("button", "chat-send-copy", "Send copy to OAN");
+        const status = el("span", "chat-copy-status");
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        sendButton.addEventListener("click", async () => {
+          sendButton.disabled = true;
+          status.textContent = "Sending…";
+          try {
+            await sendToFormspree({
+              form_type: "owner_advocate_response",
+              _subject: "Owner Advocate response copy",
+              email: registeredEmail,
+              user_question: question || "",
+              ownership_plan: text
+            });
+            status.textContent = "A copy was sent to OAN.";
+          } catch (error) {
+            status.textContent = error.message || "The copy could not be sent. Please try again.";
+            sendButton.disabled = false;
+          }
+        });
+        message.append(sendButton, status);
+      }
       messages.append(message);
       messages.scrollTop = messages.scrollHeight;
     }
@@ -951,7 +1069,7 @@
       if (!clean) return;
       addMessage(clean, "user");
       input.value = "";
-      setTimeout(() => addMessage(agentReply(clean), "agent"), 180);
+      setTimeout(() => addMessage(agentReply(clean), "agent", clean), 180);
     }
 
     launcher.addEventListener("click", () => setChatOpen(panel.hidden));
