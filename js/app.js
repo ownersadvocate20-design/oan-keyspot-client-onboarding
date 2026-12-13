@@ -900,8 +900,77 @@
     window.addEventListener("beforeprint", () => fillPacket($("print-packet"), "print"));
   }
 
+  function agentReply(question) {
+    const text = question.toLowerCase();
+    if (/home|house|property|mortgage|buy/.test(text)) {
+      return "For homeownership, start with a realistic budget, a mortgage pre-approval, and a list of must-have features. We can help you compare readiness, grants, property options, and next steps before you make an offer.";
+    }
+    if (/business|company|startup|sba|small owner|entrepreneur/.test(text)) {
+      return "For business ownership, begin with the customer problem, a simple financial plan, and the legal/operational structure that fits. We can help clarify readiness, funding options, bids, and a 3-year projection before you move forward.";
+    }
+    if (/retire|retirement|sell|exit|transition|succession/.test(text)) {
+      return "Retiring as an owner can mean stepping back, selling, or passing ownership to a successor. Start by defining the lifestyle you want, a target timeline, and the income or sale value you need. We can then help organize the ownership transition.";
+    }
+    if (/grant|fund|loan|finance|money/.test(text)) {
+      return "Start by separating grants, loans, and personal capital. Review eligibility, total project cost, repayment terms, and deadlines before applying. Our onboarding sections can help organize grants or SBA planning.";
+    }
+    if (/hello|hi\b|help/.test(text)) {
+      return "I can help with homeowner readiness, buying or selling property, starting or growing a business, funding, and planning an ownership transition or retirement.";
+    }
+    return "A good first step is to define your goal, budget, timeline, and the decision you need to make. You can also call (513) 268-6965 or email ownersadvocate20@gmail.com for personalized guidance.";
+  }
+
+  function bindChat() {
+    const launcher = $("owner-chat-launcher");
+    const panel = $("owner-chat-panel");
+    const close = $("owner-chat-close");
+    const form = $("owner-chat-form");
+    const input = $("owner-chat-input");
+    const messages = $("owner-chat-messages");
+
+    function setChatOpen(open) {
+      $("owner-chat").classList.toggle("owner-chat-open", open);
+      panel.hidden = !open;
+      panel.setAttribute("aria-hidden", String(!open));
+      launcher.setAttribute("aria-expanded", String(open));
+      if (open) setTimeout(() => input.focus(), 0);
+    }
+
+    function addMessage(text, role) {
+      const message = document.createElement("div");
+      message.className = "chat-message " + role;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      message.append(paragraph);
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function ask(question) {
+      const clean = question.trim();
+      if (!clean) return;
+      addMessage(clean, "user");
+      input.value = "";
+      setTimeout(() => addMessage(agentReply(clean), "agent"), 180);
+    }
+
+    launcher.addEventListener("click", () => setChatOpen(panel.hidden));
+    close.addEventListener("click", () => {
+      setChatOpen(false);
+      launcher.focus();
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      ask(input.value);
+    });
+    document.querySelectorAll("[data-chat-question]").forEach((button) => {
+      button.addEventListener("click", () => ask(button.dataset.chatQuestion));
+    });
+  }
+
   function init() {
     bind();
+    bindChat();
     blankCanvas();
     const data = readDraft();
     mute = true;

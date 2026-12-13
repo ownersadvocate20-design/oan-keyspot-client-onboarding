@@ -758,13 +758,48 @@
         <p>Real estate outside Ohio is referred to a licensed broker in that state. Equal Housing Opportunity.</p>
         <ul class="footer-links">
           <li><a href="https://www.keyspotapp.com" target="_blank" rel="noopener">Key Spot App</a></li>
+          <li><a href="assets/Family_LifeScripts_Youth_to_Older_Adulthood.pdf" target="_blank" rel="noopener">Free Family LifeScripts</a></li>
           <li><a href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot" target="_blank" rel="noopener">Sign-up &amp; orientation</a></li>
           <li><a href="https://sba-loan-3-year-financial-projections.ai.studio/" target="_blank" rel="noopener">SBA 3-year projections</a></li>
         </ul>
+        <p class="resource-sponsor">Family LifeScripts is a free OAN at Key Spot resource, sponsored by Veterans Support Network.</p>
       </div>
     </footer>
   </div>
   <div id="print-packet" class="print-packet"></div>
+  <aside class="owner-chat" id="owner-chat" aria-label="Owner Advocate chat">
+    <section class="owner-chat-panel" id="owner-chat-panel" aria-label="Owner Advocate agent" aria-hidden="true" hidden>
+      <header class="owner-chat-header">
+        <div>
+          <p class="owner-chat-status"><span aria-hidden="true"></span> Owner Advocate</p>
+          <p class="owner-chat-subtitle">Home, business &amp; retirement guidance</p>
+        </div>
+        <button type="button" class="owner-chat-close" id="owner-chat-close" aria-label="Close chat">&times;</button>
+      </header>
+      <div class="owner-chat-messages" id="owner-chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="chat-message agent">
+          <p>Hello! I can help you explore becoming a homeowner or business owner, or planning to retire as one. What would you like to work through?</p>
+        </div>
+      </div>
+      <div class="owner-chat-prompts" aria-label="Suggested questions">
+        <button type="button" data-chat-question="How do I become a homeowner?">Become a homeowner</button>
+        <button type="button" data-chat-question="How do I start a business?">Start a business</button>
+        <button type="button" data-chat-question="How can I retire as an owner?">Retire as an owner</button>
+      </div>
+      <form class="owner-chat-form" id="owner-chat-form">
+        <label class="sr-only" for="owner-chat-input">Ask the Owner Advocate agent</label>
+        <input id="owner-chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask a question...">
+        <button type="submit" aria-label="Send question">
+          <span aria-hidden="true">&#8593;</span>
+        </button>
+      </form>
+      <p class="owner-chat-disclaimer">General guidance only. Not legal, tax, lending, or investment advice.</p>
+    </section>
+    <button type="button" class="owner-chat-launcher" id="owner-chat-launcher" aria-expanded="false" aria-controls="owner-chat-panel">
+      <span class="owner-chat-launcher-icon" aria-hidden="true">O</span>
+      <span>Ask Owner Advocate</span>
+    </button>
+  </aside>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript><p>This page needs JavaScript to move through the form. It still does not send data to a server.</p></noscript>
   <script src="js/app.js"></script>

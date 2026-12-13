@@ -304,6 +304,7 @@ footer { border-top: 1px solid var(--line); background: #fff; margin-top: 8px; }
 .footer-inner p { margin: 0 0 4px; }
 .footer-inner strong { color: var(--navy); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 8px 0 0; margin: 8px 0 0; list-style: none; }
+.resource-sponsor { margin: 10px 0 0 !important; }
 
 .toast {
   position: fixed;
@@ -317,6 +318,176 @@ footer { border-top: 1px solid var(--line); background: #fff; margin-top: 8px; }
   z-index: 20;
   max-width: min(520px, 92vw);
   text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.owner-chat {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.owner-chat-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 7px 16px 7px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(31, 58, 95, 0.24);
+  font-weight: 800;
+}
+.owner-chat-launcher:hover { background: var(--teal-dark); }
+.owner-chat.owner-chat-open .owner-chat-launcher { display: none; }
+.owner-chat-launcher-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+.owner-chat-panel {
+  width: min(370px, calc(100vw - 36px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(31, 58, 95, 0.22);
+}
+.owner-chat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 14px 12px;
+  background: var(--navy);
+  color: #fff;
+}
+.owner-chat-status {
+  margin: 0;
+  font-weight: 800;
+}
+.owner-chat-status span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #66d4a5;
+  box-shadow: 0 0 0 3px rgba(102, 212, 165, 0.16);
+}
+.owner-chat-subtitle {
+  margin: 2px 0 0;
+  color: #dce9f4;
+  font-size: 0.78rem;
+}
+.owner-chat-close {
+  width: 32px;
+  height: 32px;
+  margin: -5px -5px 0 8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.owner-chat-close:hover { background: rgba(255,255,255,0.12); }
+.owner-chat-messages {
+  height: 230px;
+  overflow-y: auto;
+  padding: 14px;
+  background: #f8fafb;
+}
+.chat-message {
+  max-width: 88%;
+  margin-bottom: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.42;
+}
+.chat-message p { margin: 0; }
+.chat-message.agent {
+  border-bottom-left-radius: 4px;
+  background: #e7f3f4;
+  color: #17304f;
+}
+.chat-message.user {
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+}
+.owner-chat-prompts {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 9px 10px 4px;
+  scrollbar-width: thin;
+}
+.owner-chat-prompts button {
+  flex: 0 0 auto;
+  border: 1px solid #c9e4e6;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--teal-dark);
+  padding: 6px 9px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.owner-chat-form {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  gap: 8px;
+  padding: 8px 10px 6px;
+}
+.owner-chat-form input {
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 0 13px;
+  font: inherit;
+}
+.owner-chat-form button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.owner-chat-form button:hover { background: var(--teal-dark); }
+.owner-chat-disclaimer {
+  margin: 0;
+  padding: 0 12px 9px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.68rem;
 }
 
 .print-packet { display: none; }
