@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Client onboarding for Owners Advocate Network at Key Spot. Choose only the sections you need.">
   <meta name="theme-color" content="#1F3A5F">
+  <meta name="formspree-endpoint" content="https://formspree.io/f/REPLACE_WITH_FORM_ID">
   <title>Client onboarding · OAN at Key Spot</title>
   <link rel="icon" href="assets/ks_trademark_logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
@@ -27,7 +28,7 @@
         </div>
       </div>
     </header>
-    <p class="notice"><strong>Do not enter health information, Social Security numbers, or card numbers.</strong> Your draft stays in this browser until you email it.</p>
+    <p class="notice"><strong>Do not enter health information, Social Security numbers, or card numbers.</strong> Your draft stays in this browser until you submit it.</p>
 
     <main>
       <div class="progress-top">
@@ -732,12 +733,14 @@
           <div id="review-body"></div>
           <div class="review-actions">
             <button type="button" class="btn" id="btn-print">Print / Save PDF</button>
+            <button type="button" class="btn" id="btn-submit">Submit packet to OAN</button>
             <button type="button" class="btn" id="btn-email">Email packet</button>
             <button type="button" class="btn secondary" id="btn-copy">Copy summary</button>
             <button type="button" class="btn secondary" id="btn-json">Download JSON</button>
             <a class="btn secondary" href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot" target="_blank" rel="noopener">Book orientation</a>
           </div>
-          <p class="hint">Email opens your mail app to ownersadvocate20@gmail.com. Nothing is stored on a server.</p>
+          <p class="hint">Submit packet sends your onboarding responses to OAN through Formspree. Email packet opens your mail app instead.</p>
+          <p class="form-status" id="onboarding-status" role="status" aria-live="polite"></p>
         </section>
       </form>
 
@@ -749,6 +752,26 @@
 
     <footer>
       <div class="footer-inner">
+        <section class="registration-card" aria-labelledby="registration-title">
+          <h2 id="registration-title">Email updates</h2>
+          <p>Register to receive email updates from Owners Advocate Network at Key Spot.</p>
+          <form id="email-registration-form">
+            <div class="field">
+              <label for="registration-name">Name</label>
+              <input id="registration-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="registration-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="registration-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <label class="checkline">
+              <input name="emailConsent" type="checkbox" value="yes" required>
+              I agree to receive email updates from OAN at Key Spot.
+            </label>
+            <button class="btn" type="submit">Register email</button>
+            <p class="form-status" id="registration-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
         <p><strong>Denise Hernandez</strong>, Lead PMP, REALTOR®</p>
         <p>Owners Agency LTD DBA OAN at Key Spot App and Event Center</p>
         <p>10088 Springfield Pike, Ste 100, Cincinnati, OH 45215</p>
@@ -801,7 +824,7 @@
     </button>
   </aside>
   <div id="toast" class="toast" role="status" hidden></div>
-  <noscript><p>This page needs JavaScript to move through the form. It still does not send data to a server.</p></noscript>
+  <noscript><p>This page needs JavaScript to move through the form and submit to Formspree.</p></noscript>
   <script src="js/app.js"></script>
 </body>
 </html>
