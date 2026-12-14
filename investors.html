@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAN at Key Spot — Business Partner &amp; Investor Overview</title>
+<meta name="description" content="Owner's Advocate Network at Key Spot helps business owners and homeowners make confident decisions through trusted guidance, coordinated expertise, and a more transparent property journey. Partner, sponsor, or invest.">
+<style>
+:root{--navy:#1F3A5F;--teal:#1A7F86;--slate:#6B7280;--ink:#1b2433;--bg:#f6f8fb;--line:#dbe2ec;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--navy);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+header.site .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand img{height:44px;width:auto}
+nav.main{margin-left:auto;display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.95rem}
+nav.main a{color:var(--navy);text-decoration:none;padding:6px 2px}
+nav.main a:hover{color:var(--teal);text-decoration:underline}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;border:2px solid var(--teal);font-size:1rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:#15676d;border-color:#15676d}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn.outline:hover{background:var(--bg)}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#17304f 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;color:#8fd3d8;margin:0 0 12px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 16px;font-weight:700}
+.hero p.lead{font-size:1.15rem;color:#e3e9f2;margin:0 0 26px;max-width:36em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{font-size:.88rem;color:#c3cedd;margin-top:18px}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero figcaption{position:absolute;left:14px;bottom:14px;right:14px;max-width:290px;background:var(--teal);color:#fff;padding:12px 14px;border-radius:10px;font-size:.95rem;font-weight:600}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{color:var(--navy);font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2;margin:0 0 12px}
+.kicker{color:var(--teal);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:700;margin:0 0 8px}
+.intro{max-width:46em;color:#374151;margin:0 0 28px;font-size:1.05rem}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 8px;color:var(--navy);font-size:1.12rem}
+.card p{margin:0;color:#374151}
+.num{display:inline-block;color:var(--teal);font-weight:700;font-size:.9rem;letter-spacing:.08em;margin-bottom:6px}
+.stat{font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1}
+.stat-label{color:#374151;margin-top:6px}
+.bars{list-style:none;padding:0;margin:0 0 14px}
+.bars li{margin:0 0 14px}
+.bars .row{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.bar{background:#e5eaf1;border-radius:6px;height:14px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--teal)}
+.bar.navy span{background:var(--navy)}
+.source{font-size:.85rem;color:var(--slate);margin-top:10px}
+.caveat{border-left:4px solid var(--teal);background:#eaf5f6;padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0;color:#26343f;font-size:.98rem}
+.flag{border-left:4px solid #b7791f;background:#fdf6e7;padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0;color:#4a3a14;font-size:.95rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:440px}
+caption{text-align:left;padding:12px 14px;font-weight:600;color:var(--navy)}
+th,td{padding:10px 14px;text-align:right;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--navy);color:#fff;border-top:0;font-weight:600}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.path{border-top:4px solid var(--teal)}
+.path.navy{border-top-color:var(--navy)}
+.price{font-size:1.6rem;font-weight:700;color:var(--navy)}
+ul.tick{padding-left:1.1em;margin:10px 0 0}
+ul.tick li{margin:4px 0}
+.cta{background:var(--navy);color:#fff}
+.cta h2{color:#fff}
+.cta .intro{color:#dbe4f0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.formgrid .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px;color:#fff}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #9fb0c6;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.fine{font-size:.85rem;color:#c3cedd;margin-top:10px}
+.contactbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:22px}
+.contactbox a{color:#9fe0e5}
+.contactbox p{margin:0 0 10px}
+footer{background:#14263e;color:#c9d3e0;padding:32px 0;font-size:.92rem}
+footer a{color:#9fe0e5}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer img{height:40px;width:auto;background:#fff;border-radius:6px;padding:4px}
+.ctas2{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:start}
+@media (max-width:900px){
+ .g3,.g4{grid-template-columns:1fr 1fr}
+ .hero .wrap,.ctas2{grid-template-columns:1fr}
+ nav.main{margin-left:0;width:100%}
+}
+@media (max-width:600px){
+ body{font-size:16px}
+ .g2,.g3,.g4,.formgrid{grid-template-columns:1fr}
+ section{padding:44px 0}
+ .hero .wrap{padding-top:40px;padding-bottom:40px}
+ header.site{position:static}
+ .btn{width:100%;text-align:center}
+ .cta-row{flex-direction:column}
+ .hero figcaption{position:static;max-width:none;margin-top:10px;border-radius:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+ <div class="wrap">
+  <a class="brand" href="https://www.keyspotapp.com" aria-label="Key Spot App"><img src="assets/ks_trademark_logo.jpg" alt="Key Spot logo" width="110" height="44"></a>
+  <nav class="main" aria-label="Page sections">
+   <a href="#opportunity">Opportunity</a>
+   <a href="#solution">What we do</a>
+   <a href="#market">Market</a>
+   <a href="#model">Model</a>
+   <a href="#roadmap">Roadmap</a>
+   <a href="#partner">Partner with us</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">Investor &amp; business partner overview</p>
+   <h1 id="h1">Confident business decisions.</h1>
+   <p class="lead">Owner's Advocate Network (OAN) at Key Spot helps business owners and homeowners make confident decisions through trusted guidance, coordinated expertise, and a more transparent property journey.</p>
+   <div class="cta-row">
+    <a class="btn" href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot">Book a call</a>
+    <a class="btn ghost" href="#partner">Explore the opportunity</a>
+   </div>
+   <p class="note">Business facts and financials are marked for validation. Third-party statistics are cited with their sources below.</p>
+  </div>
+  <figure>
+   <img src="https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg?auto=compress&cs=tinysrgb&w=1280" alt="Low-angle view of a modern glass office building against a clear sky" width="900" height="600">
+   <figcaption>A commercial platform designed around trust, clarity, and owner advocacy.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="opportunity" aria-labelledby="h-problem">
+ <div class="wrap">
+  <p class="kicker">The problem</p>
+  <h2 id="h-problem">Property owners face fragmented decisions at pivotal moments.</h2>
+  <p class="intro">Business owners and homeowners can face disconnected advice, unclear incentives, and significant uncertainty. We are confirming the priority pain points through ongoing customer discovery.</p>
+  <div class="grid g3">
+   <div class="card"><span class="num">01</span><h3>Fragmented expertise</h3><p>Owners may need to navigate multiple specialists without a single coordinated advocate.</p></div>
+   <div class="card"><span class="num">02</span><h3>Information asymmetry</h3><p>Complex choices can be difficult to compare without an understandable decision framework.</p></div>
+   <div class="card"><span class="num">03</span><h3>Outcome uncertainty</h3><p>High-stakes commercial and property decisions benefit from aligned support and visibility.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="premises" aria-labelledby="h-premises">
+ <div class="wrap">
+  <p class="kicker">Business premises</p>
+  <h2 id="h-premises">Where businesses operate shapes how we advocate.</h2>
+  <p class="intro">Most small employer businesses rent their headquarters (58%), while 17% own their facility and 19% operate from a residence.</p>
+  <div class="card">
+   <ul class="bars" aria-label="Where small employer firms operate">
+    <li><div class="row"><span>Rent / lease facility</span><span>58%</span></div><div class="bar" role="img" aria-label="58 percent"><span style="width:58%"></span></div></li>
+    <li><div class="row"><span>Managed from a residence</span><span>19%</span></div><div class="bar" role="img" aria-label="19 percent"><span style="width:19%"></span></div></li>
+    <li><div class="row"><span>Own facility</span><span>17%</span></div><div class="bar" role="img" aria-label="17 percent"><span style="width:17%"></span></div></li>
+    <li><div class="row"><span>Other / virtual / mobile / rent-free</span><span>6%</span></div><div class="bar" role="img" aria-label="6 percent"><span style="width:6%"></span></div></li>
+   </ul>
+   <p class="source">Source: Federal Reserve Small Business Credit Survey, 2020 Report on Employer Firms; survey conducted in 2019. Employer firms have at least one employee beyond the owner, so owner-only/self-employed businesses are excluded. <a href="https://www.fedsmallbusiness.org/-/media/project/smallbizcredittenant/fedsmallbusinesssite/fedsmallbusiness/files/2020/2020-sbcs-employer-firms-report.pdf?sc_lang=en" target="_blank" rel="noopener noreferrer">Open the source report</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="succession" aria-labelledby="h-succ">
+ <div class="wrap">
+  <p class="kicker">Retirement &amp; succession</p>
+  <h2 id="h-succ">A growing decision point for owners.</h2>
+  <p class="intro">63% of small-business owners are seeking retirement-planning advice, while 6 in 10 say fully retiring is difficult. This creates a clear need for coordinated succession, business-property, and personal-home planning.</p>
+  <div class="grid g3">
+   <div class="card"><div class="stat">63%</div><div class="stat-label">of small-business owners are seeking retirement-planning advice</div></div>
+   <div class="card"><div class="stat">60%</div><div class="stat-label">find fully retiring difficult</div></div>
+   <div class="card"><div class="stat">78%</div><div class="stat-label">of U.S. family-business executives expect a CEO transition within 10 years</div></div>
+  </div>
+  <p class="intro" style="margin-top:24px">Business owners need a transition plan that considers the business, office or commercial property, and personal home together, before retirement decisions become urgent.</p>
+  <div class="caveat"><strong>Caveat:</strong> Among U.S. family-business executives, 78% expect a CEO transition within 10 years, yet only 57% have an established succession plan; 30% say planning is behind schedule. The family-business figures come from firms with $100M+ in annual revenue.</div>
+  <p class="source">SCORE / Equitable, <em>The Advantage of Advice</em>, 2025: 728 U.S. business owners or key decision-makers surveyed June–July 2025. <a href="https://www.score.org/press-releases/eight-10-small-business-owners-say-financial-professionals-drive-smarter-decisions/" target="_blank" rel="noopener noreferrer">Open SCORE / Equitable source</a><br>
+  Deloitte Private, 2026: 300 U.S. family-business executives surveyed in September 2025; respondents represented firms with $100M+ annual revenue. <a href="https://www.deloitte.com/us/en/about/press-room/deloitte-private-survey-reveals-family-businesses-are-facing-a-succession-paradox.html" target="_blank" rel="noopener noreferrer">Open Deloitte Private source</a></p>
+ </div>
+</section>
+
+<section class="alt" id="solution" aria-labelledby="h-sol">
+ <div class="wrap">
+  <p class="kicker">The solution</p>
+  <h2 id="h-sol">One owner-first network. A more coordinated experience.</h2>
+  <p class="intro">OAN at Key Spot creates a potential front door for business owners and homeowners, translating their needs into an organized pathway of advocacy, expertise, and action.</p>
+  <div class="grid g3">
+   <div class="card path navy"><h3>Owner advocacy</h3><p>A clear point of guidance through complex choices.</p></div>
+   <div class="card path"><h3>Curated expertise</h3><p>Relevant specialists aligned to the owner journey.</p></div>
+   <div class="card path navy"><h3>Structured visibility</h3><p>Transparent milestones and next steps.</p></div>
+  </div>
+  <h3 style="color:var(--navy);margin:34px 0 10px">Free community resources for owners</h3>
+  <div class="grid g2">
+   <div class="card"><h3>Free on-demand courses</h3><p>Entrepreneurship, Home Ownership, Intro to AI for Life, and Intro to Web Development, available to the OAN at Key Spot family networking community and Growth Partners.</p></div>
+   <div class="card"><h3>SBA 3-Year Financial Projections tool</h3><p>A free tool to help owners prepare projections. <a href="https://sba-loan-3-year-financial-projections.ai.studio/" target="_blank" rel="noopener noreferrer">Open the tool</a>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="market" aria-labelledby="h-market">
+ <div class="wrap">
+  <p class="kicker">Market opportunity</p>
+  <h2 id="h-market">A focused opportunity with room to earn trust at scale.</h2>
+  <p class="intro">Far more owners end up closing than selling. McKinsey estimated that of the roughly 510,000 SMB exits in 2022, 92% closed, 5% sold, and 3% transferred (often to family), even though more than 1 million retiring-owner firms over the decade are viable sale candidates. Lack of preparation is a big factor: EPI found only 5% of boomer owners have a formal exit-planning team and 27% have a formal valuation plan.</p>
+  <div class="grid g3" style="margin-bottom:22px">
+   <div class="card"><div class="stat">92%</div><div class="stat-label">of ~510,000 SMB exits in 2022 were closures (5% sold, 3% transferred)</div></div>
+   <div class="card"><div class="stat">5%</div><div class="stat-label">of boomer owners have a formal exit-planning team</div></div>
+   <div class="card"><div class="stat">27%</div><div class="stat-label">have a formal valuation plan</div></div>
+  </div>
+  <div class="flag"><strong>Source needed:</strong> The original deck also states that 58% of baby boomer business owners plan to exit or sell within five years, but its citation was cut off. Treat as unverified until a source is confirmed. The McKinsey and EPI figures above are as cited in the deck and have no link on file.</div>
+
+  <h3 style="color:var(--navy);margin:34px 0 6px">Local market signal: solo businesses dominate Greater Cincinnati</h3>
+  <p class="intro">134,212 nonemployer establishments in 2023 across the five Ohio-side Cincinnati metro counties (Hamilton, Butler, Clermont, Warren, and Brown), compared with 37,784 employer establishments, meaning approximately 78.0% of combined establishments were nonemployer businesses. Hamilton County alone had 66,999.</p>
+  <div class="tablewrap">
+   <table>
+    <caption>Ohio-side Cincinnati metro county breakdown, 2023</caption>
+    <thead><tr><th scope="col">County</th><th scope="col">Nonemployer</th><th scope="col">Employer</th><th scope="col">Nonemployer share</th></tr></thead>
+    <tbody>
+     <tr><th scope="row" style="font-weight:600">Hamilton</th><td>66,999</td><td>21,087</td><td>76.1%</td></tr>
+     <tr><th scope="row" style="font-weight:600">Butler</th><td>27,614</td><td>7,537</td><td>78.6%</td></tr>
+     <tr><th scope="row" style="font-weight:600">Warren</th><td>21,640</td><td>4,826</td><td>81.8%</td></tr>
+     <tr><th scope="row" style="font-weight:600">Clermont</th><td>15,116</td><td>3,773</td><td>80.0%</td></tr>
+     <tr><th scope="row" style="font-weight:600">Brown</th><td>2,843</td><td>561</td><td>83.5%</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <ul class="tick">
+   <li>Ohio had 1.1 million small businesses in SBA's 2024 Small Business Profile, representing 99.6% of Ohio businesses.</li>
+   <li>Ohio had 909,227 nonemployer establishments in 2023, about 78.1% of combined employer and nonemployer establishments.</li>
+   <li>Department of Labor context: BLS Cincinnati metro labor-market data reported 1.146 million employed residents and 1.181 million nonfarm wage-and-salary jobs in July 2026. These are workforce measures, not solo-business counts.</li>
+  </ul>
+  <p class="intro" style="margin-top:18px">Across five Ohio-side metro counties, approximately 134,000 businesses had no paid employees in 2023, about 78% of all local establishments. That is a substantial audience of solo owners making personal-home, business, retirement, and succession decisions without a large internal advisory team.</p>
+  <p class="source"><strong>Definition:</strong> Census nonemployer establishments are businesses with no paid employees, subject to federal income tax, and generally at least $1,000 in annual receipts ($1 for construction). They are a useful proxy for solo and owner-operated businesses, but are not identical to sole proprietorships or self-employed people.<br>
+  Sources: <a href="https://www.census.gov/quickfacts/fact/table/hamiltoncountyohio/BZA010223" target="_blank" rel="noopener noreferrer">Census QuickFacts</a> · <a href="https://www.census.gov/data/developers/data-sets/nonemp-api.html" target="_blank" rel="noopener noreferrer">Census nonemployer definition</a> · <a href="https://advocacy.sba.gov/wp-content/uploads/2024/12/State_Profiles_2024_11_04.pdf" target="_blank" rel="noopener noreferrer">SBA Ohio 2024 profile</a> · <a href="https://www.bls.gov/eag/eag.oh_cincinnati_msa.htm" target="_blank" rel="noopener noreferrer">BLS Cincinnati MSA</a></p>
+ </div>
+</section>
+
+<section class="alt" id="model" aria-labelledby="h-model">
+ <div class="wrap">
+  <p class="kicker">Business model</p>
+  <h2 id="h-model">Aligning valuable guidance with sustainable commercial value.</h2>
+  <p class="intro">Owners enter through an accessible front door, get matched to the right support, and the network gets stronger with every relationship.</p>
+  <div class="grid g3">
+   <div class="card"><span class="num">STEP 01</span><h3>Engage</h3><p>Create an accessible entry point for owner needs, qualification, and advocacy.</p></div>
+   <div class="card"><span class="num">STEP 02</span><h3>Coordinate</h3><p>Match the right support, clarify pathways, and maintain experience consistency.</p></div>
+   <div class="card"><span class="num">STEP 03</span><h3>Compound</h3><p>Build repeatable partner relationships and insight loops to strengthen the network.</p></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <h3>Current offer: OAN Growth Partner</h3>
+   <p><span class="price">$250/year</span> includes business placement and promotion on the Key Spot App (partner profile, family resource-directory visibility, event and service spotlights) and recognition as a Proud Member of the OAN at Key Spot Family Networking Community.</p>
+  </div>
+  <p class="source">Detailed partner economics, unit-level assumptions, and projections will be shared once validated. No revenue, valuation, or customer metrics are asserted on this page.</p>
+ </div>
+</section>
+
+<section id="roadmap" aria-labelledby="h-road">
+ <div class="wrap">
+  <p class="kicker">Traction, milestones &amp; go-to-market</p>
+  <h2 id="h-road">A disciplined path from validation to repeatable delivery.</h2>
+  <p class="intro">Build trust locally, prove the playbook, then expand with intent. A staged approach balances high-touch relationship development with a repeatable commercial operating model.</p>
+  <div class="grid g3">
+   <div class="card"><span class="num">01</span><h3>Focus</h3><p>Prioritize a defined segment, geography, or owner use case for initial learning.</p></div>
+   <div class="card"><span class="num">02</span><h3>Prove</h3><p>Turn early owner and partner feedback into a documented, measurable delivery playbook.</p></div>
+   <div class="card"><span class="num">03</span><h3>Scale</h3><p>Expand only when quality, partner capacity, and commercial economics are demonstrated.</p></div>
+  </div>
+  <h3 style="color:var(--navy);margin:30px 0 8px">Illustrative delivery roadmap</h3>
+  <ol class="grid g4 steps" aria-label="Illustrative roadmap phases">
+   <li class="card"><span class="num">PHASE 1</span><h3>Foundation</h3></li>
+   <li class="card"><span class="num">PHASE 2</span><h3>Pilot</h3></li>
+   <li class="card"><span class="num">PHASE 3</span><h3>Expansion</h3></li>
+   <li class="card"><span class="num">PHASE 4</span><h3>Scale</h3></li>
+  </ol>
+  <div class="flag"><strong>Validation in progress:</strong> Phases are illustrative. Dated milestones, evidence, and accountable owners will be published as they are validated. No traction metrics are claimed here.</div>
+
+  <h3 style="color:var(--navy);margin:30px 0 10px">Positioning</h3>
+  <div class="grid g2">
+   <div class="card"><h3>Owner-aligned experience</h3><p>An owner-first lens can create a differentiated relationship model for business owners and homeowners, built around understanding and confidence.</p></div>
+   <div class="card"><h3>Connected commercial network</h3><p>A coordinated network can reduce friction between advice, specialist execution, and commercial outcomes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="partner" aria-labelledby="h-partner">
+ <div class="wrap">
+  <p class="kicker">Collaboration &amp; investment pathways</p>
+  <h2 id="h-partner">Capital and partners to validate, build, and scale the owner advocacy network.</h2>
+  <p class="intro">This section is structured for investment discussion without assuming valuation, funding amount, revenue, or customer metrics. Funding requirement, use of funds, target milestones, timeline, and financing terms will be defined following internal validation and shared in conversation.</p>
+  <div class="grid g4">
+   <div class="card path"><h3>Growth Partner</h3><p class="price">$250/year</p><p>Business placement and promotion on the Key Spot App, plus Proud Member recognition in the OAN at Key Spot Family Networking Community.</p></div>
+   <div class="card path navy"><h3>Business partner</h3><p>Collaborate on referrals, services, or co-delivered programs for owners and homeowners.</p></div>
+   <div class="card path"><h3>Sponsor</h3><p>Support community events and programs and reach owners through the Key Spot App and network.</p></div>
+   <div class="card path navy"><h3>Investor</h3><p>Join the conversation on capital to validate, build, and scale. Terms to be discussed directly.</p></div>
+  </div>
+  <p class="cta-row" style="margin-top:26px"><a class="btn" href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot">Book a call</a> <a class="btn outline" href="https://www.keyspotapp.com">See the Key Spot App</a> <a class="btn outline" href="./index.html">Client onboarding portal</a></p>
+ </div>
+</section>
+
+<section class="cta" id="contact" aria-labelledby="h-contact">
+ <div class="wrap ctas2">
+  <div>
+   <p class="eyebrow">Express interest</p>
+   <h2 id="h-contact">Let's talk about working together.</h2>
+   <p class="intro">Tell us how you would like to collaborate. This opens a pre-filled email in your own mail app. Nothing is submitted to a server, so please do not include sensitive or financial details.</p>
+   <form id="interest-form" novalidate>
+    <div class="formgrid">
+     <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name"></div>
+     <div><label for="f-org">Organization</label><input id="f-org" name="org" autocomplete="organization"></div>
+     <div class="full"><label for="f-type">I'm interested as a</label>
+      <select id="f-type" name="type">
+       <option>Growth Partner</option>
+       <option>Business partner</option>
+       <option>Sponsor</option>
+       <option>Investor</option>
+       <option>Other</option>
+      </select></div>
+     <div class="full"><label for="f-msg">Message (optional)</label><textarea id="f-msg" name="msg"></textarea></div>
+    </div>
+    <p style="margin:16px 0 0"><button class="btn" type="submit">Open email to express interest</button></p>
+    <p class="fine">Or email <a href="mailto:ownersadvocate20@gmail.com?subject=OAN%20at%20Key%20Spot%20-%20Expressing%20interest" style="color:#9fe0e5">ownersadvocate20@gmail.com</a> directly.</p>
+   </form>
+  </div>
+  <aside class="contactbox" aria-label="Contact details">
+   <p><strong>OAN at Key Spot App and Event Center</strong></p>
+   <p>10088 Springfield Pike, Ste 100<br>Cincinnati, OH 45215</p>
+   <p><a href="tel:+15132686965">(513) 268-6965</a></p>
+   <p><a href="mailto:ownersadvocate20@gmail.com">ownersadvocate20@gmail.com</a></p>
+   <p><a href="https://calendly.com/cjmccalister/meeting-with-ownersadvocateandkeyspot">Book a call</a> · <a href="https://www.keyspotapp.com">keyspotapp.com</a></p>
+  </aside>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><img src="assets/ks_trademark_logo.jpg" alt="Key Spot logo" width="100" height="40"></div>
+  <div>
+   <strong>Owners Agency LTD DBA OAN at Key Spot App and Event Center</strong><br>
+   10088 Springfield Pike, Ste 100, Cincinnati, OH 45215 · (513) 268-6965<br>
+   <a href="./index.html">Client onboarding portal</a> · <a href="https://www.keyspotapp.com">Key Spot App</a>
+  </div>
+  <div style="max-width:420px;font-size:.85rem">This page is for informational purposes and is not an offer to sell securities. Statistics are from the third-party sources cited above; business facts and financials are marked for validation.</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var f=document.getElementById('interest-form');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim();};
+  var type=v('f-type');
+  var subject='OAN at Key Spot - Interested as '+type;
+  var lines=['Name: '+v('f-name'),'Organization: '+v('f-org'),'Interested as: '+type,'','Message:',v('f-msg')];
+  window.location.href='mailto:ownersadvocate20@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+ });
+})();
+<\/script>
+</body>
+</html>

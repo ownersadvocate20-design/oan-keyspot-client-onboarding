@@ -970,7 +970,7 @@
 
   function init() {
     bind();
-    bindChat();
+    if (document.getElementById("owner-chat")) bindChat();
     blankCanvas();
     const data = readDraft();
     mute = true;
